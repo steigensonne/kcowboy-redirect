@@ -22,7 +22,8 @@
       mv = '#mv=' + btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
   } catch (e) { mv = ''; }
-  location.replace(NEW + (root ? '/' : p) + location.search + (mv || (root ? '' : location.hash)));
+  var qs = new URLSearchParams(location.search); qs.set('oldapp', '1'); /* 예전 kcowboy.com 홈 화면 아이콘으로 왔는지 새 주소가 알게 (oldapp.js · 앱 화면일 때만 안내) */
+  location.replace(NEW + (root ? '/' : p) + '?' + qs + (mv || (root ? '' : location.hash)));
 })();
 </script>
 </head>
